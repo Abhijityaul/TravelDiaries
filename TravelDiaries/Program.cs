@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using TravelDiaries.Data;
+using TravelDiaries.Repository.Implementations;
+using TravelDiaries.Repository.Interfaces;
+using TravelDiaries.Services.Implementations;
+using TravelDiaries.Services.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -10,7 +14,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped<IUserRepository, userRepository>();
 
+builder.Services.AddScoped<IUserService, userService>();
 
 var app = builder.Build();
 
