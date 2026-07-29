@@ -3,30 +3,35 @@ using TravelDiaries.Models;
 using TravelDiaries.Repository.Interfaces;
 
 namespace TravelDiaries.Repository.Implementations
-{   
-
-    public class userRepository : IUserRepository
-    {   
+{
+    public class UserRepository : IUserRepository
+    {
         private readonly ApplicationDbContext _context;
 
-        public userRepository(ApplicationDbContext context)
+        public UserRepository(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        void IUserRepository.Add(User user)
+        public void Add(User user)
         {
-            throw new NotImplementedException();
+            _context.Users.Add(user);
         }
 
-        User? IUserRepository.GetByEmail(string email)
+        public User? GetByEmail(string email)
         {
-            throw new NotImplementedException();
+            return _context.Users.FirstOrDefault(u => u.Email == email);
         }
 
-        void IUserRepository.Save()
+        public void Save()
         {
-            throw new NotImplementedException();
+            _context.SaveChanges();
+        }
+
+
+        public User? Login(string email,string password)
+        {
+            return _context.Users.FirstOrDefault(user => user.Email == email && user.PasswordHash == password);
         }
     }
 }

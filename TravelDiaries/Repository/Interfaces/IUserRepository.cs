@@ -8,5 +8,7 @@ namespace TravelDiaries.Repository.Interfaces
         void Add(User user);
 
         void Save();
+
+        User? Login(string email, string password);
     }
 }

@@ -1,8 +1,11 @@
 ﻿using TravelDiaries.Models;
+using TravelDiaries.ViewModels;
 namespace TravelDiaries.Services.Interfaces
 {
     public interface IUserService
     {
-        bool Register(User user);
+        string Register(User user);
+
+        User? Login(LoginViewModel model);
     }
 }
