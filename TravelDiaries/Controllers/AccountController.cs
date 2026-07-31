@@ -2,6 +2,9 @@
 using TravelDiaries.Models;
 using TravelDiaries.Services.Interfaces;
 using TravelDiaries.ViewModels;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace TravelDiaries.Controllers
 {
@@ -54,7 +57,7 @@ namespace TravelDiaries.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(LoginViewModel model)
+        public async Task<IActionResult> LoginAsync(LoginViewModel model)
         {
             if (!ModelState.IsValid)
                 return View(model);
@@ -65,8 +68,35 @@ namespace TravelDiaries.Controllers
                 ModelState.AddModelError("","Invalide Email or Password");
                 return View(model);
             }
+            var claims = new List<Claim>{
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(ClaimTypes.Name, user.Name),
+                new Claim(ClaimTypes.Email, user.Email)
+                };
+
+            // Create Identity
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            // Create Principal
+            var principal = new ClaimsPrincipal(identity);
+
+            // Sign In (Creates Authentication Cookie)
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal);
 
             return RedirectToAction("Index", "Home");
+           
+        }
+
+        public async Task<IActionResult> LogOutAsync()
+        {
+            await HttpContext.SignOutAsync(
+       CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Login");
         }
     }
 }

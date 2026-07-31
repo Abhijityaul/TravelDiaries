@@ -1,32 +1,44 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using TravelDiaries.Models;
+using TravelDiaries.Services.Interfaces;
+using TravelDiaries.ViewModels;
 
 namespace TravelDiaries.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ICountryService _countryService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ICountryService countryService)
         {
-            _logger = logger;
+            _countryService = countryService;
         }
 
+        [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            return View(new MapViewModel());
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        [HttpPost]
+        public IActionResult AddCountry(MapViewModel model)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            if (!ModelState.IsValid)
+            {
+                return View("Index", model);
+            }
+
+            var country = _countryService.FindCountryByName(model.CountryName);
+
+            if (country == null)
+            {
+                ModelState.AddModelError("CountryName", "Country not found.");
+                return View("Index", model);
+            }
+
+            // We'll continue here in the next step
+
+            return View("Index", model);
         }
     }
 }

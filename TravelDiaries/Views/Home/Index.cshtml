@@ -1,8 +1,108 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TravelDiaries.ViewModels.MapViewModel
+
+@{
+    ViewData["Title"] = "World Map";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h2>TravelDiaries</h2>
+
+
+@* change required *@
+<form asp-action="AddCountry"
+      asp-controller="Home"
+      method="post">
+
+    <div class="mb-3">
+
+        <label asp-for="CountryName"></label>
+
+        <input asp-for="CountryName"
+               class="form-control"
+               placeholder="Enter country name" />
+
+        <span asp-validation-for="CountryName"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3" style="display : flex">
+
+        <label class="form-label">Choose Color</label>
+
+        <div class="form-check">
+            <input asp-for="Color"
+                   class="form-check-input"
+                   type="radio"
+                   value="Blue" />
+
+            <label class="form-check-label">
+                Blue
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Color"
+                   class="form-check-input"
+                   type="radio"
+                   value="Green" />
+
+            <label class="form-check-label">
+                Green
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Color"
+                   class="form-check-input"
+                   type="radio"
+                   value="Red" />
+
+            <label class="form-check-label">
+                Red
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Color"
+                   class="form-check-input"
+                   type="radio"
+                   value="Yellow" />
+
+            <label class="form-check-label">
+                Yellow
+            </label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Color"
+                   class="form-check-input"
+                   type="radio"
+                   value="Purple" />
+
+            <label class="form-check-label">
+                Purple
+            </label>
+        </div>
+
+        <span asp-validation-for="Color"
+              class="text-danger"></span>
+
+    </div>
+
+    <button class="btn btn-primary">
+        Add Country
+    </button>
+
+</form>
+
+<object id="worldMap"
+        data="~/images/world-map.svg"
+        type="image/svg+xml"
+        width="100%"
+        height="700">
+</object>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
